@@ -250,9 +250,9 @@ Traditional per-game totals can be influenced by differences in playing
 time. Per-40-minute rates express a player's production relative to a
 40-minute playing-time baseline:
 
-$
+$'
 \{Per40Min} = \frac{{AverageStatPerGame}}{{AverageMinutesPerGame}} \times 40
-$
+'$
 
 This provides a common playing-time reference when comparing players
 with different average minutes. It does not eliminate every difference
@@ -269,12 +269,12 @@ To reduce the influence of small attempt totals, the project uses
 empirical-prior adjustment. Each player's makes and attempts are
 combined with a league-wide percentage and a selected prior weight:
 
-$
+$'
 \{Adjusted Percentage} =
 \frac{{Player Makes} + ({Prior Weight} \times {League Percentage})}
 {{Player Attempts} + {Prior Weight}}
 \times 100
-$
+'$
 
 The prior weights used in this project are:
 
