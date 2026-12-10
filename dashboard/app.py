@@ -93,7 +93,7 @@ summary_cols = st.columns(3)
 with summary_cols[0]:
     st.markdown(
         f"""
-        <div style="color: #000000; font-size: 0.875rem;
+        <div style="color: var(--text-color); font-size: 0.875rem;
                     margin-bottom: 0.25rem;">
             Assigned Archetype
         </div>
