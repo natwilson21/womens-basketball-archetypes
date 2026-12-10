@@ -518,7 +518,7 @@ or that they have strong separation.
 -   Representative players are the closest statistical matches to their
     assigned cluster centers, not necessarily the highest-performing
     players.
--   Results describe the source dataset and the 2025--26 season
+-   Results describe the source dataset and the 2025-26 season
     analyzed. They should not automatically be generalized to other
     seasons or competition levels.
 
