@@ -1,0 +1,5 @@
+cluster,player_count,avg_minutes,median_minutes,avg_games,median_games,player_percentage,points_per40,field_goal_attempts_per40,three_point_attempts_per40,three_point_attempt_rate,adjusted_fg_pct,adjusted_three_pct,adjusted_ft_pct,assists_per40,turnovers_per40,offensive_rebounds_per40,defensive_rebounds_per40,steals_per40,blocks_per40,position_%Center,position_%Forward,position_%Guard,archetype
+0,720,27.61,28.9,30.04,31.0,22.3,16.84,14.33,4.79,0.33,40.83,31.68,75.28,3.57,3.69,1.46,4.38,2.13,0.44,0.28,11.67,88.06,High-Usage Scoring Playmakers
+1,814,22.95,23.3,29.89,31.0,25.21,12.16,10.97,6.57,0.61,38.31,33.07,74.1,2.13,2.31,1.07,3.46,1.32,0.38,0.61,11.3,88.08,High-Volume Perimeter Shooters
+2,770,20.72,20.5,29.58,30.0,23.85,14.28,11.37,0.96,0.08,46.55,29.68,66.89,1.77,3.17,3.85,6.59,1.51,1.42,14.55,71.43,14.03,Interior Scoring and Rebounding Bigs
+3,925,20.24,19.4,28.5,30.0,28.65,8.72,8.65,2.7,0.31,37.73,27.14,69.29,2.67,3.13,1.68,3.99,1.63,0.44,1.84,22.7,75.46,Lower-Volume Guard/Wing Contributors
