@@ -651,20 +651,20 @@ womens-basketball-archetypes/
 │   ├── 02_analysis_visualization
         └── correlation _matrix_heatnao.png
 │   ├── 03_player_clusters_visualizations
-        └── cluster_stability_test.png
-        └── k4heatmap.png
-        └── k5heatmap.png
-        └── position_Distribution_k4.png
-        └── reversed_position_distribution_heatmap.png
-        └── silhouette_Scores.png
+        ├── cluster_stability_test.png
+        ├── k4heatmap.png
+        ├── k5heatmap.png
+        ├── position_Distribution_k4.png
+        ├── reversed_position_distribution_heatmap.png
+        ├── silhouette_Scores.png
         └── standardScaler_vs_RobustScaler.png
 │   ├── 04_player_archetype_visualizations
-        └── archetype_comparison_per40.png
-        └── archetype_distribution.png
-        └── archetypeComparisonChart.png
-        └── player_archetype_distribution.png
-        └── PositionComposition.png
-        └── standardized_player_archetype_profiles.png
+        ├── archetype_comparison_per40.png
+        ├── archetype_distribution.png
+        ├── archetypeComparisonChart.png
+        ├── player_archetype_distribution.png
+        ├── PositionComposition.png
+        ├── standardized_player_archetype_profiles.png
         └── standardizedProfileHeatmap.png
 │
 ├── .gitignore
