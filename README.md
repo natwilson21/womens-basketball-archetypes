@@ -4,14 +4,14 @@ An end-to-end basketball analytics project that uses Python, statistical
 feature engineering, and machine learning to identify
 statistical player archetypes in 2025-26 women's college basketball.
 
-🏀 Live Interactive Dashboard
+# 🏀 Live Interactive Dashboard
 [Launch the Women's College Basketball Archetype Dashboard](https://womens-basketball-archetypes-2025-26.streamlit.app/)
-The project also includes an interactive Streamlit dashboard for
+</br>The project also includes an interactive Streamlit dashboard for
 exploring players, comparing statistical profiles, and examining each
 player's similarity to the four archetypes.
 
 > **Project status:** Version 1.0\
-> **Season analyzed:** 2025--26\
+> **Season analyzed:** 2025-26\
 > **Primary tools:** Python, Pandas, NumPy, scikit-learn, Matplotlib,
 > Seaborn, Plotly, Jupyter Notebook, and Streamlit
 
@@ -48,7 +48,7 @@ statistical contributions. This project explores whether statistical
 performance data can provide another way to describe and compare women's
 college basketball players.
 
-Using 2025--26 player statistics, the analysis engineers 13 features
+Using 2025-26 player statistics, the analysis engineers 13 features
 covering scoring, shooting volume, shooting efficiency, playmaking,
 rebounding, and defense. The features are standardized and passed into a
 K-Means clustering model to group players with similar statistical
@@ -80,7 +80,7 @@ The project is organized around the following questions:
 
 ## Project Objectives
 
--   Collect and organize 2025--26 women's college basketball player
+-   Collect and organize 2025-26 women's college basketball player
     statistics.
 -   Apply playing-time eligibility criteria to reduce the influence of
     very limited appearances.
@@ -106,7 +106,7 @@ The project is organized around the following questions:
 The project uses women's college basketball player statistics collected
 from the ESPN data ecosystem through the SportsDataverse data workflow.
 
--   **Season:** 2025--26
+-   **Season:** 2025-26
 -   **Season identifier used by the data source:** `2026`
 -   **Initial dataset:** 8,307 player records
 -   **Initial unique athlete IDs:** 8,307
@@ -122,10 +122,10 @@ division, every college basketball player, or every competition level.
 The primary clustering population includes players meeting both of the
 following requirements:
 
-  Requirement                  Minimum
-  -------------------------- ---------
-  Games played                      10
-  Average minutes per game          10
+| Requirement              | Minimum |
+|--------------------------|--------:|
+| Games played             | 10      |
+| Average minutes per game | 10      |
 
 Players who do not meet both requirements are excluded from the primary
 clustering population. These thresholds help reduce the effect of very
@@ -140,11 +140,11 @@ population.
 
 Traditional position labels are consolidated for descriptive analysis:
 
-  Source position labels   Group used in analysis
-  ------------------------ ------------------------
-  G, PG, SG                Guard
-  F, SF, PF                Forward
-  C                        Center
+| Source position labels | Group used in analysis |
+|------------------------|------------------------|
+| G, PG, SG              | Guard                  |
+| F, SF, PF              | Forward                |
+| C                      | Center                 |
 
 Position is **not** used as an input feature in the K-Means model. It is
 retained for post-clustering interpretation and to examine how
@@ -182,9 +182,9 @@ Expected output:
 
 -   `data/processed/eligible_players_2025_26.csv`
 
-### 3. Feature engineering
+### 3. Analysis
 
-`notebooks/02_feature_engineering.ipynb` transforms the eligible player
+`notebooks/02_analysis.ipynb` transforms the eligible player
 data into the statistical features used by the clustering model. It
 calculates per-40-minute production rates, aggregates shooting makes and
 attempts, calculates adjusted shooting percentages, examines feature
@@ -193,6 +193,7 @@ quality, and saves the engineered dataset.
 Expected output:
 
 -   `data/processed/player_features_2025_26.csv`
+-   `visualizations/02_analysis_visualizations/correlation_matrix_heatmap.png`
 
 ### 4. Player clustering
 
@@ -205,6 +206,13 @@ Expected outputs:
 
 -   `data/processed/player_archetypes_2025_26.csv`
 -   `data/processed/archetype_centers_k4.csv`
+-   `visualizations/03_player_clusters_visualizations/standardScaler_vs_RobustScaler.png`
+-   `visualizations/03_player_clusters_visualizations/silhouette_Scores.png`
+-   `visualizations/03_player_clusters_visualizations/reversed_position_distribution_heatmap.png`
+-   `visualizations/03_player_clusters_visualizations/position_Distribution_k4.png`
+-   `visualizations/03_player_clusters_visualizations/k4heatmap.png`
+-   `visualizations/03_player_clusters_visualizations/k5heatmap.png`
+-   `visualizations/03_player_clusters_visualizations/cluster_stability_test.png`
 
 ### 5. Archetype interpretation
 
@@ -217,7 +225,8 @@ Expected outputs:
 
 -   `data/processed/archetype_comparison_k4.csv`
 -   `data/processed/representative_players_k4.csv`
--   Visualizations in `visualizations/`
+-   `visualizations/04_player_archetype_visualizations/archetype_comparison_per40.png`
+-   `visualizations/04_player_archetype_visualizations/player_archetype_distribution.png`
 
 ------------------------------------------------------------------------
 
@@ -226,28 +235,14 @@ Expected outputs:
 The final clustering model uses **13 statistical features**. Together,
 these features represent several dimensions of player production.
 
-  -----------------------------------------------------------------------
-  Statistical area                    Features
-  ----------------------------------- -----------------------------------
-  Scoring                             Points per 40 minutes
-
-  Shooting volume                     Field goal attempts per 40 minutes;
-                                      three-point attempts per 40
-                                      minutes; three-point attempt rate
-
-  Shooting efficiency                 Adjusted field goal percentage;
-                                      adjusted three-point percentage;
-                                      adjusted free-throw percentage
-
-  Playmaking and ball security        Assists per 40 minutes; turnovers
-                                      per 40 minutes
-
-  Rebounding                          Offensive rebounds per 40 minutes;
-                                      defensive rebounds per 40 minutes
-
-  Defense                             Steals per 40 minutes; blocks per
-                                      40 minutes
-  -----------------------------------------------------------------------
+| Statistical area             | Features |
+|------------------------------|----------|
+| Scoring                      | Points per 40 minutes |
+| Shooting volume              | Field goal attempts per 40 minutes; three-point attempts per 40 minutes; three-point attempt rate |
+| Shooting efficiency           | Adjusted field goal percentage; adjusted three-point percentage; adjusted free-throw percentage |
+| Playmaking and ball security | Assists per 40 minutes; turnovers per 40 minutes |
+| Rebounding                   | Offensive rebounds per 40 minutes; defensive rebounds per 40 minutes |
+| Defense                      | Steals per 40 minutes; blocks per 40 minutes |
 
 ### Per-40-minute statistics
 
@@ -255,9 +250,9 @@ Traditional per-game totals can be influenced by differences in playing
 time. Per-40-minute rates express a player's production relative to a
 40-minute playing-time baseline:
 
-\[ `\text{Per-40 Rate}`{=tex} =
-`\frac{\text{Statistical Total}}{\text{Minutes Played}}`{=tex}
-`\times 40`{=tex} \]
+$'
+\{Per-40 Rate} = \frac{{Statistical Total}}{{Minutes Played}} \times 40
+'$
 
 This provides a common playing-time reference when comparing players
 with different average minutes. It does not eliminate every difference
@@ -281,11 +276,11 @@ combined with a league-wide percentage and a selected prior weight:
 
 The prior weights used in this project are:
 
-  Shooting statistic         Prior weight
-  ------------------------ --------------
-  Field goal percentage                50
-  Three-point percentage               20
-  Free-throw percentage                30
+| Shooting statistic          | Prior weight |
+|-----------------------------|-------------:|
+| Field goal percentage       | 50           |
+| Three-point percentage     | 20           |
+| Free-throw percentage      | 30           |
 
 These weights are modeling choices used to reduce small-sample
 volatility. They are not official basketball standards or empirically
@@ -312,7 +307,7 @@ performances are not removed solely for being unusual.
 
 ### Algorithm: K-Means
 
-K-Means is an unsupervised machine learning algorithm that partitions
+K-Means is a machine learning algorithm that partitions
 observations into a selected number of clusters based on similarity
 across the input features.
 
@@ -350,14 +345,14 @@ computational cost.
 
 ### Final model configuration
 
-  Parameter                    Final setting
-  ---------------------------- ----------------
-  Algorithm                    K-Means
-  Number of clusters           4
-  Feature scaler               StandardScaler
-  Random state                 42
-  Initializations (`n_init`)   20
-  Input features               13
+| Parameter                  | Final setting |
+|----------------------------|---------------:|
+| Algorithm                  | K-Means        |
+| Number of clusters         | 4              |
+| Feature scaler             | StandardScaler |
+| Random state               | 42             |
+| Initializations (`n_init`) | 20             |
+| Input features             | 13             |
 
 The four-cluster solution was selected based on the combination of model
 evaluation, cluster distributions, and the interpretability of the
@@ -427,13 +422,13 @@ Notable profile characteristics:
 
 ### Cluster distribution
 
-  Archetype                                          Players   Share of eligible population
-  ---------------------------------------------- ----------- ------------------------------
-  High-Usage Scoring Playmakers                          720                          22.3%
-  High-Volume Perimeter Shooters                         814                          25.2%
-  Interior Scoring and Rebounding Contributors           770                          23.8%
-  Lower-Volume Guard/Wing Contributors                   925                          28.6%
-  **Total**                                        **3,229**             **100% (rounded)**
+| Archetype                                      | Players | Share of eligible population |
+|------------------------------------------------|--------:|------------------------------:|
+| High-Usage Scoring Playmakers                  | 720     | 22.3%                         |
+| High-Volume Perimeter Shooters                 | 814     | 25.2%                         |
+| Interior Scoring and Rebounding Contributors   | 770     | 23.8%                         |
+| Lower-Volume Guard/Wing Contributors           | 925     | 28.6%                         |
+| **Total**                                      | **3,229** | **100% (rounded)**          |
 
 The percentages are rounded to one decimal place, so the displayed
 values may not sum to exactly 100%.
@@ -490,13 +485,13 @@ The final configuration was also evaluated across different random seeds
 using the Adjusted Rand Index (ARI), which measures agreement between
 clustering assignments.
 
-  Stability measure      Result
-  -------------------- --------
-  Mean ARI               0.9882
-  Median ARI             0.9915
-  Minimum ARI            0.9587
-  Maximum ARI            1.0000
-  Standard deviation     0.0106
+| Stability measure  | Result |
+|--------------------|-------:|
+| Mean ARI            | 0.9882 |
+| Median ARI          | 0.9915 |
+| Minimum ARI         | 0.9587 |
+| Maximum ARI         | 1.0000 |
+| Standard deviation | 0.0106 |
 
 The high mean ARI indicates that the assignments were highly consistent
 across the tested random initializations. Stability does not, by itself,
@@ -584,20 +579,11 @@ quality.
 
 ### Dashboard files
 
-  -----------------------------------------------------------------------
-  File                                Purpose
-  ----------------------------------- -----------------------------------
-  `dashboard/app.py`                  Streamlit application interface and
-                                      interactive visualizations
-
-  `dashboard/data_prep.py`            Loads, validates, transforms, and
-                                      prepares data for the dashboard
-
-  `dashboard/test_data_prep.py`       Tests the prepared datasets and
-                                      checks whether nearest-centroid
-                                      assignments match the original
-                                      cluster labels
-  -----------------------------------------------------------------------
+| File                          | Purpose |
+|-------------------------------|---------|
+| `dashboard/app.py`            | Streamlit application interface and interactive visualizations |
+| `dashboard/data_prep.py`      | Loads, validates, transforms, and prepares data for the dashboard |
+| `dashboard/test_data_prep.py` | Tests the prepared datasets and checks whether nearest-centroid assignments match the original cluster labels |
 
 ### Run the dashboard locally
 
@@ -647,8 +633,8 @@ womens-basketball-archetypes/
 │
 ├── notebooks/
 │   ├── 01_data_cleaning.ipynb
-│   ├── 02_feature_engineering.ipynb
-│   ├── 03_player_clustering.ipynb
+│   ├── 02_analysis.ipynb
+│   ├── 03_player_clusters.ipynb
 │   └── 04_player_archetype_profiles.ipynb
 │
 ├── src/
@@ -660,10 +646,24 @@ womens-basketball-archetypes/
 │   └── test_data_prep.py
 │
 ├── visualizations/
-│   ├── archetype_comparison.png
-│   ├── archetype_heatmap.png
-│   ├── archetype_distribution.png
-│   └── position_composition.png
+│   ├── 02_analysis_visualization
+        └── correlation _matrix_heatnao.png
+│   ├── 03_player_clusters_visualizations
+        └── cluster_stability_test.png
+        └── k4heatmap.png
+        └── k5heatmap.png
+        └── position_Distribution_k4.png
+        └── reversed_position_distribution_heatmap.png
+        └── silhouette_Scores.png
+        └── standardScaler_vs_RobustScaler.png
+│   ├── 04_player_archetype_visualizations
+        └── archetype_comparison_per40.png
+        └── archetype_distribution.png
+        └── archetypeComparisonChart.png
+        └── player_archetype_distribution.png
+        └── PositionComposition.png
+        └── standardized_player_archetype_profiles.png
+        └── standardizedProfileHeatmap.png
 │
 ├── .gitignore
 ├── requirements.txt
@@ -815,7 +815,7 @@ captured by this model.
 
 ### Season-specific results
 
-The model describes the eligible players in the 2025--26 dataset.
+The model describes the eligible players in the 2025-26 dataset.
 Archetype profiles, cluster sizes, and player assignments may change
 when additional seasons or different eligibility criteria are
 introduced.
@@ -862,8 +862,3 @@ Key technologies:
 -   [SportsDataverse](https://sportsdataverse.org/)
 
 ------------------------------------------------------------------------
-
-**Note:** This README documents the current project methodology and
-results. Update the repository structure, dependency instructions,
-data-source attribution, and deployment URL as the published project
-evolves.
